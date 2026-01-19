@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - Compliance System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="8" fill="#4F46E5"/>
+                    <path d="M24 12L32 20H28V32H20V20H16L24 12Z" fill="white"/>
+                </svg>
+                <span>Compliance System</span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="properties.html" class="nav-link active">Properties</a>
+                <a href="forms.html" class="nav-link">Forms</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <span id="userInitials">JD</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <a href="#" id="logoutBtn">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Properties</h1>
+                    <p>Manage and view all your properties and assets</p>
+                </div>
+                <button class="btn btn-primary" id="addPropertyBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Add Property
+                </button>
+            </div>
+
+            <div class="filters-bar">
+                <div class="search-box">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <input type="text" id="propertySearch" placeholder="Search properties...">
+                </div>
+                <select id="statusFilter" class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="pending">Pending</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="properties-grid" id="propertiesGrid">
+                <!-- Properties will be populated by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Property Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Property</h2>
+                <button class="modal-close" id="closePropertyModal">&times;</button>
+            </div>
+            <form id="propertyForm" class="modal-form">
+                <div class="form-group">
+                    <label for="propertyName">Property Name *</label>
+                    <input type="text" id="propertyName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="propertyAddress">Address *</label>
+                    <input type="text" id="propertyAddress" name="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="propertyType">Property Type *</label>
+                    <select id="propertyType" name="type" required>
+                        <option value="">Select type</option>
+                        <option value="playground">Playground</option>
+                        <option value="park">Park</option>
+                        <option value="sports-facility">Sports Facility</option>
+                        <option value="recreation-area">Recreation Area</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="propertyStatus">Status *</label>
+                    <select id="propertyStatus" name="status" required>
+                        <option value="active">Active</option>
+                        <option value="pending">Pending</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="propertyDescription">Description</label>
+                    <textarea id="propertyDescription" name="description" rows="4"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelPropertyBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Property</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

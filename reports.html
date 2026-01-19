@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Compliance System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                    <rect width="48" height="48" rx="8" fill="#4F46E5"/>
+                    <path d="M24 12L32 20H28V32H20V20H16L24 12Z" fill="white"/>
+                </svg>
+                <span>Compliance System</span>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="properties.html" class="nav-link">Properties</a>
+                <a href="forms.html" class="nav-link">Forms</a>
+                <a href="reports.html" class="nav-link active">Reports</a>
+            </div>
+            <div class="nav-user">
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <span id="userInitials">JD</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <a href="#" id="logoutBtn">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1>Reports</h1>
+                    <p>Generate and view compliance reports for your properties</p>
+                </div>
+                <button class="btn btn-primary" id="generateReportBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Generate Report
+                </button>
+            </div>
+
+            <div class="reports-grid" id="reportsGrid">
+                <!-- Reports will be populated by JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Generate Report Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Generate New Report</h2>
+                <button class="modal-close" id="closeReportModal">&times;</button>
+            </div>
+            <form id="reportForm" class="modal-form">
+                <div class="form-group">
+                    <label for="reportName">Report Name *</label>
+                    <input type="text" id="reportName" name="name" placeholder="e.g., Monthly Compliance Report" required>
+                </div>
+                <div class="form-group">
+                    <label for="reportType">Report Type *</label>
+                    <select id="reportType" name="type" required>
+                        <option value="">Select type</option>
+                        <option value="compliance">Compliance Summary</option>
+                        <option value="property">Property Overview</option>
+                        <option value="forms">Forms Summary</option>
+                        <option value="custom">Custom Report</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reportProperty">Property</label>
+                    <select id="reportProperty" name="propertyId">
+                        <option value="">All Properties</option>
+                        <!-- Options will be populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reportDateRange">Date Range</label>
+                    <div class="date-range">
+                        <input type="date" id="reportStartDate" name="startDate">
+                        <span>to</span>
+                        <input type="date" id="reportEndDate" name="endDate">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelReportBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Generate Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
